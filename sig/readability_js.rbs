@@ -1,0 +1,105 @@
+# RBS type signatures for readability_js
+
+module ReadabilityJs
+  VERSION: String
+
+  class Error < StandardError
+  end
+
+  class Nodo
+    NODE_MODULES_PATH: String
+    READABILITY_MODULE_PATH: String
+    JSDOM_MODULE_PATH: String
+
+    def self.parse: (
+      String html,
+      ?url: String?,
+      ?debug: bool,
+      ?max_elems_to_parse: Integer,
+      ?nb_top_candidates: Integer,
+      ?char_threshold: Integer,
+      ?classes_to_preserve: Array[String],
+      ?keep_classes: bool,
+      ?disable_json_ld: bool,
+      ?serializer: String?,
+      ?allowed_video_regex: (Regexp | String)?,
+      ?allow_video_regex: (Regexp | String)?,
+      ?link_density_modifier: Numeric
+    ) -> Hash[String, untyped]?
+
+    def self.is_probably_readerable: (
+      String html,
+      ?min_content_length: Integer,
+      ?min_score: Integer,
+      ?visibility_checker: String?
+    ) -> bool
+
+    def self.probably_readerable: (
+      String html,
+      ?min_content_length: Integer,
+      ?min_score: Integer,
+      ?visibility_checker: String?
+    ) -> bool
+  end
+
+  class Extended
+    DEFAULT_SELECTOR_BLACKLIST: Array[String]
+
+    def self.before_cleanup: (
+      String html,
+      ?blacklist_selectors: (Array[String] | String)?
+    ) -> String
+
+    def self.after_cleanup: (
+      Hash[String, untyped]? result,
+      String html
+    ) -> Hash[String, untyped]?
+  end
+
+  def self.parse: (
+    String html,
+    ?url: String?,
+    ?debug: bool,
+    ?max_elems_to_parse: Integer,
+    ?nb_top_candidates: Integer,
+    ?char_threshold: Integer,
+    ?classes_to_preserve: Array[String],
+    ?keep_classes: bool,
+    ?disable_json_ld: bool,
+    ?serializer: String?,
+    ?allowed_video_regex: (Regexp | String)?,
+    ?allow_video_regex: (Regexp | String)?,
+    ?link_density_modifier: Numeric
+  ) -> Hash[String, untyped]?
+
+  def self.parse_extended: (
+    String html,
+    ?url: String?,
+    ?debug: bool,
+    ?max_elems_to_parse: Integer,
+    ?nb_top_candidates: Integer,
+    ?char_threshold: Integer,
+    ?classes_to_preserve: Array[String],
+    ?keep_classes: bool,
+    ?disable_json_ld: bool,
+    ?serializer: String?,
+    ?allowed_video_regex: (Regexp | String)?,
+    ?allow_video_regex: (Regexp | String)?,
+    ?link_density_modifier: Numeric,
+    ?blacklist_selectors: (Array[String] | String)?
+  ) -> Hash[String, untyped]?
+
+  def self.is_probably_readerable: (
+    String html,
+    ?min_content_length: Integer,
+    ?min_score: Integer,
+    ?visibility_checker: String?
+  ) -> bool
+
+  def self.probably_readerable?: (
+    String html,
+    ?min_content_length: Integer,
+    ?min_score: Integer,
+    ?visibility_checker: String?
+  ) -> bool
+end
